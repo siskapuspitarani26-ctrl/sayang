@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kado Spesial Untuk Cintaku ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek Hati Mengambang */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container Utama */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Kotak Kado */
+        .gift-box {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        .gift {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            top: 20px;
+        }
+
+        .ribbon::before {
+            left: -20px;
+            transform: rotate(-45deg);
+        }
+
+        .ribbon::after {
+            right: -20px;
+            transform: rotate(45deg);
+        }
+
+        /* Pesan */
+        .message {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+            max-width: 600px;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: #e91e63;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .personal-message {
+            font-size: 1.4em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            color: #e91e63;
+            font-weight: 600;
+            font-size: 1.6em;
+        }
+
+        /* Tombol */
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Musik Control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-text {
+                font-size: 2.5em;
+            }
+            .gift-box {
+                width: 250px;
+                height: 250px;
+            }
+            .personal-message {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efek Hati -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Kontrol Musik -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <div class="container">
+        <div class="gift-box" onclick="openGift()">
+            <div class="gift">
+                <div class="ribbon"></div>
+            </div>
+        </div>
+        
+        <div class="message" id="message">
+            <div class="love-text">Happy Birthday, Sayangku! ❤️</div>
+            <div class="personal-message">
+                <p>Hai <span class="name">CINTA KITA</span>,</p>
+                <p>Hari ini adalah hari spesialmu yang paling berharga bagiku. 
+                Setiap detik bersamamu adalah kebahagiaan terbesarku.</p>
+                <p>Kamu adalah alasan aku tersenyum setiap hari. 
+                Terima kasih sudah menjadi bagian dari hidupku.</p>
+                <p>Selamanya bersamamu, ya? 💕</p>
+                <p>Dari: <strong>Orang yang paling cinta sama kamu ❤️</strong></p>
+            </div>
+            <button class="btn" onclick="shareLove()">💌 Kirim Cinta 💌</button>
+        </div>
+    </div>
+
+    <!-- Audio Latar (Romantis) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+        <!-- Ganti dengan link lagu romantis favorit kalian -->
+    </audio>
+
+    <script>
+        // Generate Hati Mengambang
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💓', '💞'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Buka Kado
+        function openGift() {
+            document.getElementById('message').classList.add('show');
+            document.querySelector('.gift-box').style.opacity = '0';
+            startMusic();
+            
+            // Hati lebih banyak
+            setInterval(createHeart, 300);
+        }
+
+        // Musik
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function startMusic() {
+            music.play().catch(e => console.log('Audio autoplay blocked'));
+            isPlaying = true;
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+            } else {
+                music.play();
+                isPlaying = true;
+            }
+        }
+
+        // Share Love
+        function shareLove() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Kado Spesial Dari Cintaku ❤️',
+                    text: 'Lihat kado spesial yang dia buatkan untukku!',
+                    url: window.location.href
+                });
+            } else {
+                alert('💕 Sebarkan cinta ini ke teman-temanmu! 💕');
+            }
+        }
+
+        // Hati background
+        setInterval(createHeart, 1000);
+
+        // P5.js like particle effect (opsional)
+        function sparkle() {
+            const sparkles = document.createElement('div');
+            sparkles.style.cssText = `
+                position: fixed;
+                top: ${Math.random() * 100}vh;
+                left: ${Math.random() * 100}vw;
+                width: 4px;
+                height: 4px;
+                background: #ffd700;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 5;
+                animation: sparkleAnim 2s infinite;
+            `;
+            document.body.appendChild(sparkles);
+            
+            setTimeout(() => sparkles.remove(), 2000);
+        }
+
+        function sparkleAnim() {
+            const keyframes = `
+                @keyframes sparkleAnim {
+                    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+                    100% { transform: scale(1) rotate(180deg); opacity: 0; }
+                }
+            `;
+            // Simplified sparkle
+        }
+
+        setInterval(sparkle, 500);
+    </script>
+</body>
+</html>
